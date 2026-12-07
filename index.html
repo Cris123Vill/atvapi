@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apenas um Show | Crachás do Parque</title>
+  <meta name="description" content="Lista e busca de personagens de Apenas um Show (Regular Show) usando a Regular Show API.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>Apenas um Show</h1>
+        <p class="brand-sub">Crachás do Parque</p>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrapper">
+          <input type="text" id="search-input" placeholder="Buscar por nome ou ID (ex: mordecai, 2037)..." aria-label="Buscar personagem">
+          <button id="search-btn" title="Buscar" aria-label="Buscar">🔍</button>
+        </div>
+
+        <select id="category-filter" aria-label="Filtrar por categoria">
+          <option value="all">Todas as categorias</option>
+        </select>
+
+        <button id="favorites-toggle" class="btn-outline" aria-pressed="false">
+          ⭐ Favoritos (<span id="fav-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="status-banner" class="status-banner hidden" role="status"></div>
+    <p id="result-count" class="result-count"></p>
+    <section id="character-grid" class="grid-container" aria-live="polite"></section>
+
+    <div class="load-more-wrapper">
+      <button id="load-more-btn" class="btn-primary hidden">Carregar mais personagens</button>
+    </div>
+  </main>
+
+  <!-- Modal de ficha do personagem -->
+  <div id="character-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="close-modal" class="close-btn" aria-label="Fechar">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Dados da <a href="https://regularshow-api-docs.vercel.app" target="_blank" rel="noopener">Regular Show API</a>.
+    Apenas um Show pertence à Cartoon Network e a J.G. Quintel. Projeto feito para estudo.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
